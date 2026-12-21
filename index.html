@@ -4,296 +4,278 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Onagi · Growth and retention board</title>
-<meta name="description" content="Growth and retention board for Onagi on Robinhood Chain, built from public on-chain and venue data by @wolfitis_.">
+<title>Onagi · Growth board</title>
+<meta name="description" content="Onagi growth board: perps, spot and wallet-level data from Robinhood Chain. Built by @wolfitis_.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b0c09;--nav:#0f100d;--panel:#14160f;--panel2:#191b14;--ink:#eef1e6;--mute:#979c8c;--faint:#6c7163;--line:#24271e;--lime:#cdf03c;--lime-ink:#cdf03c;--grey:#3b3f33;--amber:#f4b740;--red:#ff7a6b}
+:root{color-scheme:dark;--bg:#0a0b08;--panel:#121410;--panel2:#181a14;--ink:#f0f2e8;--mute:#9a9f8f;--faint:#666b5e;--line:#22251c;--lime:#cdf03c;--grey:#3a3e32;--amber:#f4b740;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-/* top bar */
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 max(2vw,14px);background:color-mix(in srgb,var(--nav) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.crumb{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;overflow:hidden}
+.mute{color:var(--mute)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.crumb{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap}
 .av{width:26px;height:26px;border-radius:50%;background:var(--lime);color:#11130c;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
-.av.sm{width:18px;height:18px;font-size:9px}
-.crumb .sep{color:var(--faint)}
-.crumb .who{color:var(--mute);font-weight:500}
-.navr{display:flex;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:12px;white-space:nowrap}
-.live{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 25%,transparent)}
-.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--lime);color:#11130c;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
-@media(max-width:720px){.hide-s{display:none}}
-/* header */
-.head{padding:26px max(2vw,14px) 8px;max-width:1440px;margin:0 auto}
-.head h1{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;color:var(--mute);font-size:13px}
-.meta .by{display:flex;align-items:center;gap:6px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding:14px max(2vw,14px) 40px;max-width:1440px;margin:0 auto}
-.w{grid-column:span 12;background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
-@media(min-width:760px){.s2{grid-column:span 6}.s3{grid-column:span 6}.s4{grid-column:span 6}.s5{grid-column:span 12}.s6{grid-column:span 6}.s7{grid-column:span 12}.s8{grid-column:span 12}}
-@media(min-width:1100px){.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}}
-.wh{padding:12px 14px 4px}
-.wh h3{margin:0;font-size:14px;font-weight:700}
-.wh p{margin:2px 0 0;color:var(--mute);font-size:12px}
-.wb{padding:8px 14px 12px;flex:1;position:relative}
-.wf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
-.wf .by{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.q{all:unset;cursor:pointer;color:var(--mute);font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
-.q:hover,.q:focus-visible{color:var(--ink);border-color:var(--faint)}
-pre.src{display:none;margin:0;padding:12px 14px;background:#0a0b08;border-top:1px solid var(--line);font:12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#c7cbbd;white-space:pre-wrap;word-break:break-word}
-.w.open pre.src{display:block}
-/* counters */
-.ctr .wb{display:flex;flex-direction:column;justify-content:center;padding:14px 14px 16px}
-.ctr b{font-size:clamp(28px,2.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.ctr b.hot{color:var(--lime-ink)}.ctr b.warn{color:var(--amber)}
-.ctr span{color:var(--mute);font-size:12.5px;margin-top:6px}
-/* text widgets */
-.txt{background:transparent;border-style:dashed}
-.txt .wb{padding:14px 16px}
-.txt h2{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.txt p{margin:0 0 8px;color:var(--mute);font-size:13.5px}
-.txt p b{color:var(--ink)}
-.txt ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:13.5px;display:grid;gap:6px}
-.txt ul b{color:var(--ink)}
-.sec{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:18px 2px 0;flex-wrap:wrap}
-.sec h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
-.sec span{color:var(--mute);font-size:13px}
+.crumb .sep{color:var(--faint)}.crumb .who{color:var(--mute);font-weight:500}
+.navr{display:flex;align-items:center;gap:10px}
+.asof{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:13px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 22%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:9px;background:var(--lime);color:#11130c;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.asof{display:none}}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{margin:0;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.hero p{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:52ch}
+
+/* section cards */
+.secs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.secs{grid-template-columns:repeat(3,minmax(0,1fr))}.card{order:1}.panel{order:2;grid-column:1/-1}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:18px;padding:22px 22px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .25s var(--ease),background .2s;min-height:236px}
+.card:hover{border-color:#3a3f2f;transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.card[aria-expanded=true]{border-color:var(--lime);background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 7%,var(--panel)),var(--panel))}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card h2{margin:4px 0 0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease),background .2s,border-color .2s}
+.card:hover .chev{border-color:var(--faint)}
+.card[aria-expanded=true] .chev{transform:rotate(180deg);background:var(--lime);border-color:var(--lime);color:#11130c}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hl b{display:block;font-size:clamp(28px,2.8vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.hl span{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.lime{color:var(--lime)}.amber{color:var(--amber)}
+.spark{height:38px;margin-top:auto}
+.spark svg{display:block;width:100%;height:38px;overflow:visible}
+
+/* panels */
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.panel.open{grid-template-rows:1fr}
+.panel>.in{overflow:hidden}
+.pbody{padding:6px 0 10px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .35s var(--ease)}
+.panel.open .pbody{opacity:1;transform:none;transition-delay:.12s}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(12,minmax(0,1fr))}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;position:relative}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.bh h3{margin:0;font-size:14px;font-weight:700}
+.qb{all:unset;cursor:pointer;font:500 11px "JetBrains Mono",monospace;color:var(--faint);padding:4px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.qb:hover,.qb:focus-visible{color:var(--ink);border-color:var(--faint)}
+pre.src{display:none;margin:12px -18px -14px;padding:14px 18px;background:#080906;border-top:1px solid var(--line);border-radius:0 0 14px 14px;font:12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#c4c8ba;white-space:pre-wrap;word-break:break-word}
+.box.open pre.src{display:block}
+.take{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--lime) 8%,transparent);border:1px solid color-mix(in srgb,var(--lime) 25%,transparent);font-size:14.5px}
+.take b{color:var(--lime)}
+.take i{font-style:normal;font-weight:800;color:var(--lime)}
+
+/* mini stats */
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:900px){.mini{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mini b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.mini span{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+
 /* charts */
 .chart{position:relative;width:100%}.chart svg{display:block;width:100%;overflow:visible}
 .ax{font-size:11px;fill:var(--faint)}
-.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;box-shadow:0 6px 24px rgb(0 0 0/.35);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
-.key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}
+.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;box-shadow:0 6px 24px rgb(0 0 0/.4);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.key{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}
 .key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-/* tables */
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12.5px}
-th{font-weight:600;color:var(--faint);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
-td{text-align:right;padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-weight:500;color:var(--faint);text-align:right;padding:6px 8px;white-space:nowrap;font-size:12px}
+td{text-align:right;padding:8px;white-space:nowrap;border-top:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
-tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:var(--panel2)}
-.coh td{text-align:center;border-bottom:0;padding:6px 4px;border-radius:5px}
+.coh td{text-align:center;border:0;padding:6px 3px;border-radius:5px}
 .coh th{text-align:center}
 .coh td.n{color:var(--mute)}
-.addr{color:var(--mute)}
-.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
-.pill.r{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,var(--line))}
-/* bar rows */
-.rows{display:grid;gap:11px}
-.row .lab{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:5px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber)}
+.rows{display:grid;gap:12px}
+.row .lab{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
 .row .lab span{color:var(--mute)}
-.row .bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.row .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
 .row .bar i{display:block;height:100%;border-radius:5px;background:var(--lime)}
 .row.soft .bar i{background:var(--grey)}
-/* corner */
-.corner{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));border-radius:12px;box-shadow:0 10px 40px rgb(0 0 0/.45);text-decoration:none;max-width:calc(100vw - 32px)}
-.corner .t1{font-size:11px;color:var(--mute);line-height:1.2}
-.corner .t2{font-size:13.5px;font-weight:700;line-height:1.3}
-.corner .ar{color:var(--lime);font-weight:800;margin-left:2px}
-.corner:hover{border-color:var(--lime)}
-footer{max-width:1440px;margin:0 auto;padding:0 max(2vw,14px) 90px;color:var(--faint);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* essentials */
+.block{padding:56px 0 0}
+.block h2{margin:0 0 18px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.ess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:900px){.ess{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ess div{background:var(--panel);padding:20px 20px 18px}
+.ess b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ess span{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.levers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.levers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lever{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.lever .n{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--lime)}
+.lever h3{margin:0;font-size:16px;font-weight:700}
+.lever p{margin:0;color:var(--mute);font-size:14px}
+.lever .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600}
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--mute);font-size:13px;padding:6px 0;list-style:none}
+summary::before{content:"+ ";color:var(--lime)}
+details[open] summary::before{content:"− "}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;display:grid;gap:5px}
+footer{padding:28px 0 100px;color:var(--faint);font-size:12.5px}
+.corner{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));border-radius:999px;box-shadow:0 10px 40px rgb(0 0 0/.5);text-decoration:none;font-size:13.5px;font-weight:700;transition:border-color .2s,transform .2s var(--ease)}
+.corner:hover{border-color:var(--lime);transform:translateY(-2px)}
+.corner .ar{color:var(--lime)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav class="nav">
- <div class="crumb"><span class="av">W</span><span class="who">wolfitis_</span><span class="sep">/</span><span>onagi-growth</span></div>
- <div class="navr">
-  <span class="chip hide-s"><span class="live"></span>Data to 21 Dec 2026</span>
-  <span class="chip hide-s">12 queries</span>
-  <a class="btn" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener">Growth portfolio ↗</a>
- </div>
-</nav>
+<nav class="nav"><div class="wrap">
+ <div class="crumb"><span class="av">W</span><span class="who">wolfitis_</span><span class="sep">/</span><span>onagi</span></div>
+ <div class="navr"><span class="asof"><span class="dot"></span>Data to 21 Dec 2026</span><a class="btn" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener">Growth portfolio ↗</a></div>
+</div></nav>
 
-<div class="head">
- <h1>Onagi · Growth and retention</h1>
- <div class="meta">
-  <span class="by"><span class="av sm">W</span>@wolfitis_</span>
-  <span>Robinhood Chain spot, Lighter perps, wallet-level on-chain</span>
-  <div class="tags"><span class="tag">#onagi</span><span class="tag">#robinhood-chain</span><span class="tag">#perps</span><span class="tag">#retention</span><span class="tag">#wallets</span></div>
- </div>
-</div>
+<main class="wrap">
+ <header class="hero">
+  <h1>Onagi growth board</h1>
+  <p>Perps, spot and every trader wallet on Robinhood Chain. Open a section to go deeper.</p>
+ </header>
 
-<main class="grid">
+ <div class="secs">
+  <!-- card 1 -->
+  <button class="card" id="k1" aria-expanded="false" aria-controls="p1">
+   <div class="ctop"><div><div class="eyebrow">01 · Perps</div><h2>Volume vs. traders</h2></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+   <div class="hl"><div><b class="lime">$10.3M</b><span>volume</span></div><div><b>37</b><span>traders, ever</span></div></div>
+   <div class="spark" id="s1"></div>
+  </button>
+  <div class="panel" id="p1" role="region" aria-labelledby="k1"><div class="in"><div class="pbody"><div class="pgrid">
+   <div class="take c12"><i>→</i><span><b>Volume grew 20x. The trader base didn't.</b> 8 to 14 accounts trade perps each week. The biggest day, $2.01M, was 3 people.</span></div>
+   <div class="box c12"><div class="bh"><h3>Weekly volume · traders that week</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="chart" id="c-weekly"><svg role="img" aria-label="Weekly perps volume rising to 4.4 million dollars while weekly traders stay between 8 and 14"></svg><div class="tip"></div></div>
+    <pre class="src">-- Lighter public partner stats, Onagi account 22388
+GET api.rh.lighter.xyz/api/v1/partnerStats  account_index=22388  start/end = week bounds (ms)
+SELECT week, total_volume, unique_clients AS traders, total_volume / unique_clients AS per_trader
+FROM lighter_partner_weekly ORDER BY week;</pre></div>
+   <div class="box c12"><div class="bh"><h3>Daily volume · labels = traders on the 5 biggest days</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="chart" id="c-daily"><svg role="img" aria-label="Daily perps volume; 19 December was 2.01 million dollars from 3 traders"></svg><div class="tip"></div></div>
+    <pre class="src">-- same endpoint, one call per UTC day
+SELECT day, total_volume, unique_clients AS traders FROM lighter_partner_daily ORDER BY day;</pre></div>
+  </div></div></div></div>
 
- <!-- counters -->
- <section class="w ctr s2"><div class="wh"><h3>Perps volume</h3><p>Lighter, all time</p></div><div class="wb"><b class="hot">$10.27M</b><span>3,717 trades since 22 Oct</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q01 perps_totals</span></div></section>
- <section class="w ctr s2"><div class="wh"><h3>Perps traders</h3><p>Unique accounts, all time</p></div><div class="wb"><b>37</b><span>$278K of volume per trader</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q01 perps_totals</span></div></section>
- <section class="w ctr s2"><div class="wh"><h3>Perps traders / week</h3><p>14 Dec to 20 Dec</p></div><div class="wb"><b>11</b><span>Range 8 to 14 every week</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q02 perps_weekly</span></div></section>
- <section class="w ctr s2"><div class="wh"><h3>Spot wallets</h3><p>Robinhood Chain, all time</p></div><div class="wb"><b>164</b><span>144 arrived in the first 3 weeks</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q04 spot_wallets</span></div></section>
- <section class="w ctr s2"><div class="wh"><h3>New spot wallets</h3><p>Last 7 days</p></div><div class="wb"><b class="warn">1</b><span>vs 59 in launch week</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q05 spot_weekly</span></div></section>
- <section class="w ctr s2"><div class="wh"><h3>Top wallet's fee share</h3><p>Spot USDG platform fees</p></div><div class="wb"><b class="warn">58.5%</b><span>Top 10 wallets pay 79%</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q07 fee_concentration</span></div></section>
-
- <!-- perps -->
- <section class="w s8" id="w-weekly"><div class="wh"><h3>Perps volume by week, with that week's traders</h3><p>Bars = volume · circles = unique traders that week</p></div>
-  <div class="wb"><div class="chart" id="c-weekly"><svg role="img" aria-label="Weekly perps volume rising to 4.4 million dollars while weekly traders stay between 8 and 14"></svg><div class="tip"></div></div></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q02 perps_weekly · Lighter partner stats</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q02 perps_weekly
--- source: Lighter public partner stats, Onagi account 22388
-GET api.rh.lighter.xyz/api/v1/partnerStats
-    account_index=22388
-    start_timestamp={week_start_ms} end_timestamp={week_end_ms}
--- one call per Monday-start UTC week since 22 Oct 2026
-SELECT week, total_volume, unique_clients AS traders,
-       total_volume / unique_clients AS volume_per_trader
-FROM   lighter_partner_weekly ORDER BY week;</pre></section>
-
- <section class="w txt s4"><div class="wb">
-  <h2>Volume grew 20x. The trader base didn't.</h2>
-  <p>Weekly perps volume went from <b>$224K to $4.41M</b> since early November. In the same weeks, <b>8 to 14 accounts</b> traded. Volume per trader went from $20K to $401K.</p>
-  <p>That is a few accounts sizing up, not new demand. One whale going quiet can halve a week.</p>
- </div></section>
-
- <section class="w s12" style="grid-column:1/-1" id="w-daily"><div class="wh"><h3>Perps volume by day</h3><p>Labels = unique traders on the five biggest days</p></div>
-  <div class="wb"><div class="chart" id="c-daily"><svg role="img" aria-label="Daily perps volume; the biggest day, 19 December, was 2.01 million dollars from 3 traders"></svg><div class="tip"></div></div></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q03 perps_daily · Lighter partner stats</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q03 perps_daily
--- same endpoint as q02, one call per UTC day
-SELECT day, total_volume, unique_clients AS traders
-FROM   lighter_partner_daily
-ORDER  BY day;
--- 19 Dec: $2,013,320 from 3 traders (biggest day so far)</pre></section>
-
- <!-- spot -->
- <div class="sec"><h2>Spot on Robinhood Chain</h2><span>Onagi trade feed, 18 Oct to 20 Dec · 6,909 trades · 164 wallets</span></div>
-
- <section class="w s7" id="w-spot"><div class="wh"><h3>Active spot wallets per week, new vs returning</h3><p>A wallet is new in the week of its first Onagi trade</p></div>
-  <div class="wb"><div class="chart" id="c-spot"><svg role="img" aria-label="Weekly active spot wallets peaking at 100 and falling to 28, with new wallets falling from 59 to 1"></svg><div class="tip"></div></div>
-   <div class="key"><span><i style="background:var(--lime)"></i>New that week</span><span><i style="background:var(--grey)"></i>Came back</span></div></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q05 spot_weekly · onagi.si trade feed</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q05 spot_weekly
--- source: onagi.si/api/credit/defillama/trades (from, to = unix seconds, 1-day windows)
-WITH t AS (SELECT wallet, ts FROM onagi_trades),
-first AS (SELECT wallet, MIN(ts) AS first_ts FROM t GROUP BY 1)
+  <!-- card 2 -->
+  <button class="card" id="k2" aria-expanded="false" aria-controls="p2">
+   <div class="ctop"><div><div class="eyebrow">02 · Spot</div><h2>Arrivals and retention</h2></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+   <div class="hl"><div><b>164</b><span>wallets, ever</span></div><div><b class="amber">1</b><span>new last week</span></div></div>
+   <div class="spark" id="s2"></div>
+  </button>
+  <div class="panel" id="p2" role="region" aria-labelledby="k2"><div class="in"><div class="pbody"><div class="pgrid">
+   <div class="take c12"><i>→</i><span><b>Acquisition stopped in week four. Activation didn't.</b> 59 new wallets in launch week, about 3 a week since. Only 15 of 164 tried once and left.</span></div>
+   <div class="box c7"><div class="bh"><h3>Active wallets per week</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="chart" id="c-spot"><svg role="img" aria-label="Weekly active spot wallets peaking at 100 and falling to 28; new wallets fell from 59 to 1"></svg><div class="tip"></div></div>
+    <div class="key"><span><i style="background:var(--lime)"></i>New</span><span><i style="background:var(--grey)"></i>Returning</span></div>
+    <pre class="src">-- onagi.si/api/credit/defillama/trades  (from, to = unix seconds, 1-day windows)
+WITH f AS (SELECT wallet, MIN(ts) AS first_ts FROM onagi_trades GROUP BY 1)
 SELECT date_trunc('week', t.ts) AS week,
-       COUNT(DISTINCT t.wallet) FILTER (WHERE date_trunc('week', f.first_ts) = date_trunc('week', t.ts)) AS new_wallets,
-       COUNT(DISTINCT t.wallet) FILTER (WHERE date_trunc('week', f.first_ts) &lt; date_trunc('week', t.ts)) AS returning_wallets,
-       COUNT(*) AS trades
-FROM t JOIN first f USING (wallet)
-GROUP BY 1 ORDER BY 1;</pre></section>
-
- <section class="w s5"><div class="wh"><h3>Spot wallets by lifetime trade count</h3><p>How deep each wallet goes</p></div>
-  <div class="wb"><div class="rows" id="r-freq"></div>
-   <p style="color:var(--mute);font-size:12.5px;margin:14px 0 0">Only <b style="color:var(--ink)">15 of 164</b> traded once and left. Activation is strong. The leak is at the top of the funnel.</p></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q06 trade_frequency</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q06 trade_frequency
-SELECT CASE WHEN n = 1 THEN '1' WHEN n &lt;= 5 THEN '2-5' WHEN n &lt;= 20 THEN '6-20'
-            WHEN n &lt;= 100 THEN '21-100' ELSE '100+' END AS bucket,
+  COUNT(DISTINCT t.wallet) FILTER (WHERE date_trunc('week', f.first_ts) = date_trunc('week', t.ts)) AS new,
+  COUNT(DISTINCT t.wallet) FILTER (WHERE date_trunc('week', f.first_ts) &lt; date_trunc('week', t.ts)) AS returning
+FROM onagi_trades t JOIN f USING (wallet) GROUP BY 1 ORDER BY 1;</pre></div>
+   <div class="box c5"><div class="bh"><h3>Lifetime trades per wallet</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="rows" id="r-freq"></div>
+    <pre class="src">SELECT CASE WHEN n=1 THEN '1' WHEN n&lt;=5 THEN '2-5' WHEN n&lt;=20 THEN '6-20' WHEN n&lt;=100 THEN '21-100' ELSE '100+' END AS bucket,
        COUNT(*) AS wallets
-FROM (SELECT wallet, COUNT(*) AS n FROM onagi_trades GROUP BY 1) x
-GROUP BY 1;</pre></section>
+FROM (SELECT wallet, COUNT(*) n FROM onagi_trades GROUP BY 1) x GROUP BY 1;</pre></div>
+   <div class="box c8"><div class="bh"><h3>Retention by first-trade week</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="tw"><table class="coh" id="t-coh"><thead><tr><th style="text-align:left">Cohort</th><th>Wallets</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th></tr></thead><tbody></tbody></table></div>
+    <pre class="src">WITH f AS (SELECT wallet, date_trunc('week', MIN(ts)) cohort FROM onagi_trades GROUP BY 1),
+a AS (SELECT DISTINCT wallet, date_trunc('week', ts) wk FROM onagi_trades)
+SELECT cohort, date_diff('week', cohort, wk) AS week_n, COUNT(DISTINCT a.wallet) AS retained
+FROM f JOIN a USING (wallet) WHERE wk &gt; cohort GROUP BY 1, 2 ORDER BY 1, 2;
+-- cohorts under 10 wallets shown grey</pre></div>
+   <div class="box c4"><div class="bh"><h3>Who pays spot fees</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="rows" id="r-fee"></div>
+    <pre class="src">-- USDG transfers into fee vault 0xe2f1…4F49 on Robinhood Chain (Blockscout), joined to trades by tx hash
+SELECT wallet, SUM(amount)/1e6 AS fees, SUM(amount) / SUM(SUM(amount)) OVER () AS share
+FROM rh_usdg_transfers x JOIN onagi_trades t ON t.tx = x.tx_hash
+WHERE x.to = fee_vault GROUP BY 1 ORDER BY fees DESC;
+-- 3,121 fee-paying trades, $1,982 total</pre></div>
+  </div></div></div></div>
 
- <section class="w s8"><div class="wh"><h3>Weekly retention by first-trade cohort</h3><p>Share of each cohort that traded again N weeks later · cohorts under 10 wallets greyed out</p></div>
-  <div class="wb tw"><table class="coh" id="t-coh"><thead><tr><th style="text-align:left">Cohort</th><th>Wallets</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th></tr></thead><tbody></tbody></table></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q08 cohort_retention</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q08 cohort_retention
-WITH f AS (SELECT wallet, date_trunc('week', MIN(ts)) AS cohort FROM onagi_trades GROUP BY 1),
-a AS (SELECT DISTINCT wallet, date_trunc('week', ts) AS wk FROM onagi_trades)
-SELECT f.cohort, COUNT(DISTINCT f.wallet) AS wallets,
-       date_diff('week', f.cohort, a.wk) AS week_n,
-       COUNT(DISTINCT a.wallet) * 1.0 / COUNT(DISTINCT f.wallet) OVER (PARTITION BY f.cohort) AS retained
-FROM f JOIN a USING (wallet)
-WHERE a.wk &gt; f.cohort
-GROUP BY 1, 3 ORDER BY 1, 3;</pre></section>
+  <!-- card 3 -->
+  <button class="card" id="k3" aria-expanded="false" aria-controls="p3">
+   <div class="ctop"><div><div class="eyebrow">03 · Wallets</div><h2>Where traders came from and went</h2></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+   <div class="hl"><div><b class="lime">92%</b><span>new to the chain</span></div><div><b class="amber">125</b><span>quiet 14+ days</span></div></div>
+   <div class="spark" id="s3"></div>
+  </button>
+  <div class="panel" id="p3" role="region" aria-labelledby="k3"><div class="in"><div class="pbody"><div class="pgrid">
+   <div class="take c12"><i>→</i><span><b>Onagi is the on-ramp. Churned users left the chain, not just the app.</b> Most traders made their first Robinhood Chain move to use Onagi, and almost every quiet wallet went dark on the whole chain.</span></div>
+   <div class="mini c12">
+    <div><b class="lime">92%</b><span>first chain tx was for Onagi</span></div>
+    <div><b>119<span style="display:inline;font-size:16px;color:var(--mute);margin:0"> / 125</span></b><span>quiet wallets left the chain</span></div>
+    <div><b class="lime">$47K</b><span>ONAGI held by quiet wallets</span></div>
+    <div><b>39</b><span>spot wallets funded Lighter</span></div>
+   </div>
+   <div class="box c5"><div class="bh"><h3>The 125 quiet wallets</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="rows" id="r-quiet"></div>
+    <pre class="src">-- per wallet: Blockscout /addresses/{w}/transactions and /tokens, all 164 spot wallets
+WITH lt AS (SELECT wallet, MAX(ts) last_ts, COUNT(*) trades FROM onagi_trades GROUP BY 1),
+q AS (SELECT * FROM lt WHERE last_ts &lt; now() - interval '14' day)
+SELECT COUNT(*) quiet,
+  COUNT(*) FILTER (WHERE last_chain_tx &lt; now() - interval '14' day) left_chain,
+  COUNT(*) FILTER (WHERE onagi_usd &gt;= 25)                          hold_onagi,
+  COUNT(*) FILTER (WHERE trades &gt; 20)                              ex_power_users,
+  COUNT(*) FILTER (WHERE zklighter_deposit)                          funded_lighter,
+  COUNT(*) FILTER (WHERE relay_deposit_after_last_trade)            bridged_out
+FROM q JOIN wallet_chain_profile USING (wallet);</pre></div>
+   <div class="box c7"><div class="bh"><h3>Win-back list · quiet wallets by value held</h3><button class="qb" aria-expanded="false">&lt;/&gt; query</button></div>
+    <div class="tw"><table><thead><tr><th>Wallet</th><th>Trades</th><th>Last trade</th><th>ONAGI held</th><th></th></tr></thead><tbody><tr><td class="mono mute">0x1ee2…4c57</td><td>90</td><td>29 Nov</td><td>$5,096</td><td></td></tr><tr><td class="mono mute">0x9de1…d783</td><td>16</td><td>6 Nov</td><td>$4,338</td><td></td></tr><tr><td class="mono mute">0xa7c3…8bee</td><td>12</td><td>29 Nov</td><td>$4,208</td><td></td></tr><tr><td class="mono mute">0x2d36…702c</td><td>137</td><td>29 Nov</td><td>$3,886</td><td><span class="tag">bridged out</span></td></tr><tr><td class="mono mute">0x916c…939e</td><td>3</td><td>29 Oct</td><td>$3,627</td><td></td></tr><tr><td class="mono mute">0xcfa5…2533</td><td>2</td><td>26 Oct</td><td>$3,454</td><td></td></tr><tr><td class="mono mute">0x0107…6374</td><td>6</td><td>15 Nov</td><td>$2,631</td><td></td></tr><tr><td class="mono mute">0xfc50…1414</td><td>126</td><td>5 Dec</td><td>$2,046</td><td></td></tr></tbody></table></div>
+    <pre class="src">SELECT wallet, trades, last_ts,
+  SUM(balance / power(10, decimals) * exchange_rate) FILTER (WHERE symbol = 'ONAGI') AS onagi_usd,
+  BOOL_OR(tx.to = relay_depository AND tx.block_time &gt; last_ts) AS bridged_out
+FROM quiet_wallets JOIN rh_token_balances USING (wallet) LEFT JOIN rh_transactions tx ON tx."from" = wallet
+GROUP BY 1, 2, 3 ORDER BY onagi_usd DESC LIMIT 8;
+-- top 8 of 47 quiet wallets holding $25+ of ONAGI</pre></div>
+  </div></div></div></div>
+ </div>
 
- <section class="w s4"><div class="wh"><h3>Who pays spot fees</h3><p>1% USDG fee into the fee vault, matched to trades</p></div>
-  <div class="wb"><div class="rows" id="r-fee"></div>
-   <p style="color:var(--mute);font-size:12.5px;margin:14px 0 0">No wallet makes more than 7% of spot trades. One pays 58.5% of the fees. 3,121 fee-paying trades, $1,982 total.</p></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q07 fee_concentration · Blockscout</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q07 fee_concentration
--- USDG (0x5fc5…d168) transfers INTO fee vault 0xe2f1…4F49, joined to the trade feed by tx hash
-WITH fees AS (
-  SELECT t.wallet, SUM(x.amount) / 1e6 AS usdg_fees
-  FROM   rh_token_transfers x
-  JOIN   onagi_trades t ON t.tx = x.tx_hash
-  WHERE  x.token = 'USDG' AND x.to = '0xe2f197bA0D1C0864b86FA36186c0c80B57f54F49'
-  GROUP  BY 1)
-SELECT wallet, usdg_fees, usdg_fees / SUM(usdg_fees) OVER () AS share
-FROM fees ORDER BY usdg_fees DESC;</pre></section>
+ <!-- essentials -->
+ <section class="block">
+  <h2>Essential numbers</h2>
+  <div class="ess">
+   <div><b>$10.3M</b><span>Perps volume since launch</span></div>
+   <div><b>11</b><span>Perps traders last week</span></div>
+   <div><b>3</b><span>Traders on the $2.01M day</span></div>
+   <div><b>58.5%</b><span>Spot fees from one wallet</span></div>
+   <div><b>164</b><span>Spot wallets, ever</span></div>
+   <div><b>39</b><span>Active in the last 14 days</span></div>
+   <div><b>~3</b><span>New wallets a week since 9 Nov</span></div>
+   <div><b>15%</b><span>Launch cohort still trading at week 8</span></div>
+  </div>
+ </section>
 
- <!-- deep -->
- <div class="sec"><h2>Wallet level: what the chain says about your traders</h2><span>Robinhood Chain explorer, every one of the 164 spot wallets · balances as of 21 Dec 2026</span></div>
+ <section class="block">
+  <h2>Growth levers</h2>
+  <div class="levers">
+   <div class="lever"><div class="n">47</div><h3>Win back token holders</h3><p>Quiet wallets still holding $47K of ONAGI. 29 quiet wallets were power users with 20+ trades.</p><div class="go lime">Re-activation campaign →</div></div>
+   <div class="lever"><div class="n">39</div><h3>Cross-sell perps</h3><p>Spot wallets already funding Lighter directly. Onagi's whole perps base is 37.</p><div class="go lime">Spot → perps funnel →</div></div>
+   <div class="lever"><div class="n">92%</div><h3>Onboard new traders to the chain</h3><p>Traders arrive new to Robinhood Chain. Growth means bringing people on-chain, not poaching the chain's crowd.</p><div class="go lime">Acquisition pipeline →</div></div>
+  </div>
+  <details><summary>Methods and sources</summary><ul>
+   <li>Spot: Onagi's public trade feed (onagi.si/api/credit/defillama/trades), Robinhood Chain only, 18 Oct to 21 Dec.</li>
+   <li>Fees: USDG transfers into Onagi's fee vault, from the Robinhood Chain Blockscout explorer, matched to trades by transaction.</li>
+   <li>Perps: Lighter's public partner stats for account 22388. Trader identities aren't public.</li>
+   <li>Wallets: Blockscout balances and history for all 164 spot wallets. "New to the chain" uses the 117 wallets with full history visible. Token values at explorer price on 21 Dec.</li>
+   <li>Not included: Solana and Predict (covered by Onagi's own Dune board).</li>
+  </ul></details>
+ </section>
 
-
- <section class="w ctr s3"><div class="wh"><h3>Onagi was their first stop</h3><p>First Robinhood Chain tx within 2h of first Onagi trade</p></div><div class="wb"><b class="hot">92%</b><span>108 of 117 wallets whose full history is visible</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q09 first_touch</span></div></section>
- <section class="w ctr s3"><div class="wh"><h3>Quiet for 14+ days</h3><p>Spot wallets with no Onagi trade since 7 Dec</p></div><div class="wb"><b class="warn">125</b><span>of 164. 119 of them did nothing else on the chain either</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q10 quiet_wallets</span></div></section>
- <section class="w ctr s3"><div class="wh"><h3>ONAGI held by quiet wallets</h3><p>At explorer price, 21 Dec</p></div><div class="wb"><b class="hot">$47K</b><span>47 quiet wallets hold $25+ of ONAGI</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q11 holdings</span></div></section>
- <section class="w ctr s3"><div class="wh"><h3>Spot wallets that funded Lighter</h3><p>Direct deposits to Lighter on Robinhood Chain</p></div><div class="wb"><b>39</b><span>Onagi perps has 37 traders all time</span></div><div class="wf"><span class="by"><span class="av sm">W</span>q12 lighter_funders</span></div></section>
-
- <section class="w s5"><div class="wh"><h3>Where the 125 quiet wallets stand</h3><p>Share of quiet wallets</p></div>
-  <div class="wb"><div class="rows" id="r-quiet"></div></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q10 quiet_wallets · Blockscout</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q10 quiet_wallets
--- per spot wallet: Blockscout /addresses/{w}/transactions and /tokens
-WITH last_trade AS (SELECT wallet, MAX(ts) AS last_ts, COUNT(*) AS trades FROM onagi_trades GROUP BY 1),
-q AS (SELECT * FROM last_trade WHERE last_ts &lt; now() - interval '14' day)
-SELECT COUNT(*)                                                         AS quiet,
-       COUNT(*) FILTER (WHERE last_chain_tx &lt; now() - interval '14' day) AS left_chain,
-       COUNT(*) FILTER (WHERE relay_deposit_after_last_trade)          AS bridged_out,
-       COUNT(*) FILTER (WHERE onagi_usd &gt;= 25)                        AS still_hold_onagi,
-       COUNT(*) FILTER (WHERE has_zklighter_deposit)                    AS funded_lighter,
-       COUNT(*) FILTER (WHERE trades &gt; 20)                            AS were_power_users
-FROM q JOIN wallet_chain_profile USING (wallet);</pre></section>
-
- <section class="w s7"><div class="wh"><h3>Re-activation list: quiet wallets by value held</h3><p>Top 12 of 47 quiet wallets still holding ONAGI · addresses shortened</p></div>
-  <div class="wb tw"><table><thead><tr><th>Wallet</th><th>Onagi trades</th><th>Last trade</th><th>Held (USD)</th><th>of which ONAGI</th><th>Last on chain</th><th>After last trade</th></tr></thead><tbody><tr><td class="mono addr">0x1ee2…4c57</td><td>90</td><td>29 Nov</td><td>$5,100</td><td>$5,096</td><td>29 Nov</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x9de1…d783</td><td>16</td><td>6 Nov</td><td>$4,338</td><td>$4,338</td><td>3 Dec</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0xa7c3…8bee</td><td>12</td><td>29 Nov</td><td>$4,208</td><td>$4,208</td><td>3 Dec</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x2d36…702c</td><td>137</td><td>29 Nov</td><td>$3,886</td><td>$3,886</td><td>3 Dec</td><td><span class="pill r">bridged out</span></td></tr><tr><td class="mono addr">0x916c…939e</td><td>3</td><td>29 Oct</td><td>$3,628</td><td>$3,627</td><td>3 Dec</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0xcfa5…2533</td><td>2</td><td>26 Oct</td><td>$3,455</td><td>$3,454</td><td>3 Dec</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x0107…6374</td><td>6</td><td>15 Nov</td><td>$2,633</td><td>$2,631</td><td>15 Nov</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0xfc50…1414</td><td>126</td><td>5 Dec</td><td>$2,046</td><td>$2,046</td><td>12 Dec</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x3b0d…5d91</td><td>15</td><td>9 Nov</td><td>$1,745</td><td>$1,729</td><td>9 Nov</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x8297…50e0</td><td>4</td><td>15 Nov</td><td>$1,634</td><td>$1,633</td><td>15 Nov</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0xde26…0bef</td><td>1</td><td>17 Nov</td><td>$1,483</td><td>$1,482</td><td>17 Nov</td><td><span class="pill">no</span></td></tr><tr><td class="mono addr">0x83d6…7dd1</td><td>17</td><td>15 Nov</td><td>$1,015</td><td>$1,014</td><td>15 Nov</td><td><span class="pill">no</span></td></tr></tbody></table></div>
-  <div class="wf"><span class="by"><span class="av sm">W</span>q11 holdings · Blockscout</span><button class="q" aria-expanded="false">View query</button></div>
-  <pre class="src">-- q11 holdings
--- token balances x explorer exchange_rate, per quiet wallet
-SELECT w.wallet, lt.trades, lt.last_ts,
-       SUM(b.balance / power(10, t.decimals) * t.exchange_rate)                         AS held_usd,
-       SUM(b.balance / power(10, t.decimals) * t.exchange_rate) FILTER (WHERE t.symbol = 'ONAGI') AS onagi_usd,
-       MAX(tx.block_time) AS last_chain_tx,
-       BOOL_OR(tx.to = relay_depository AND tx.block_time &gt; lt.last_ts) AS bridged_out_after
-FROM quiet_wallets w
-JOIN last_trade lt USING (wallet)
-JOIN rh_token_balances b USING (wallet) JOIN rh_tokens t USING (token)
-LEFT JOIN rh_transactions tx ON tx."from" = w.wallet
-GROUP BY 1, 2, 3 ORDER BY held_usd DESC LIMIT 12;</pre></section>
-
- <section class="w txt" style="grid-column:1/-1"><div class="wb">
-  <h2>What the wallet data changes</h2>
-  <ul>
-   <li><b>Onagi is the on-ramp, not a stop along the way.</b> 92% of traders touched Robinhood Chain for the first time to use Onagi. New users have to be brought onto the chain, so growth won't come from the chain's existing crowd.</li>
-   <li><b>Churned users left the chain, not just the app.</b> 119 of 125 quiet wallets have done nothing on Robinhood Chain in two weeks, and 21 bridged out through Relay after their last trade. A competitor didn't win them. Nothing pulled them back.</li>
-   <li><b>The warmest list is already in your token.</b> 47 quiet wallets still hold $47K of ONAGI. 29 quiet wallets made 20+ trades before stopping. These are holders and ex-power users, and they're reachable without buying a single new user.</li>
-   <li><b>The perps base is hiding in spot.</b> 39 spot wallets have funded Lighter directly. That's a ready cross-sell list for Onagi perps, whose all-time base is 37 traders.</li>
-  </ul>
- </div></section>
-
-
- <!-- summary -->
- <section class="w txt" style="grid-column:1/-1"><div class="wb">
-  <h2>Three numbers to move</h2>
-  <ul>
-   <li><b>11 perps traders a week.</b> Volume is a handful of accounts. Grow the base, not the whales.</li>
-   <li><b>~3 new spot wallets a week</b> since 9 Nov, vs 59 in launch week. Acquisition stopped; activation didn't.</li>
-   <li><b>125 quiet wallets, 47 still holding ONAGI.</b> The cheapest growth on the board is a re-activation run at people who already hold the token.</li>
-  </ul>
- </div></section>
-
- <section class="w s12" style="grid-column:1/-1"><div class="wh"><h3>Methods and sources</h3><p>Everything here is public and reproducible</p></div>
-  <div class="wb"><ul style="margin:0;padding-left:18px;color:var(--mute);font-size:12.5px;display:grid;gap:6px">
-   <li>Spot trades and wallets: Onagi's public trade feed (onagi.si/api/credit/defillama/trades), the feed DefiLlama reads. Robinhood Chain only.</li>
-   <li>Spot fees: USDG transfers into Onagi's fee vault, read from the Robinhood Chain Blockscout explorer and matched to trades by transaction hash.</li>
-   <li>Perps: Lighter's public partner stats for Onagi's account 22388. Lighter does not publish trader identities, so perps traders can't be matched to spot wallets.</li>
-   <li>Wallet level: Blockscout balances and transaction history for each of the 164 spot wallets.</li>
-   <li>Not included: Solana and Predict trades (Onagi's own Dune board covers them). Weeks start Monday UTC; the first week starts at the first trade.</li>
-  </ul></div></section>
-
+ <footer>Built by Shashank Singh Thakur · <a href="https://x.com/wolfitis_">@wolfitis_</a> · Independent analysis, not affiliated with Onagi.</footer>
 </main>
 
-<footer><span>Built by Shashank Singh Thakur (@wolfitis_) for the Onagi team. Independent analysis, not affiliated with Onagi.</span><span><a href="https://dune.com/onagi/onagi">Onagi's own Dune board</a> · <a href="https://x.com/wolfitis_">@wolfitis_</a></span></footer>
-
-<a class="corner" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener"><span class="av">W</span><span><span class="t1">Built by Shashank · @wolfitis_</span><br><span class="t2">See my growth portfolio <span class="ar">→</span></span></span></a>
+<a class="corner" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener"><span class="av">W</span>See my growth portfolio <span class="ar">→</span></a>
 
 <script>
 {
@@ -301,9 +283,9 @@ const PW=[["2026-10-19",8,151736],["2026-10-26",12,45626],["2026-11-02",11,22376
 const PD="10-22,3691,4;10-23,297,1;10-24,146115,4;10-25,1632,2;10-26,9727,5;10-27,2992,4;10-28,3976,4;10-29,25111,6;10-30,1347,1;10-31,2022,2;11-01,451,1;11-02,23741,3;11-03,18175,3;11-04,75515,4;11-05,59814,7;11-06,28124,2;11-07,10921,3;11-08,7471,3;11-09,40686,4;11-10,44145,4;11-11,15337,3;11-12,47461,7;11-13,166695,4;11-14,50445,6;11-15,2003,2;11-16,44172,4;11-17,42450,4;11-18,57289,3;11-19,6319,2;11-20,15200,4;11-21,433441,5;11-22,84425,2;11-23,564144,5;11-24,31634,5;11-25,164925,6;11-26,11,1;11-27,21755,3;11-28,111955,3;11-29,986573,4;11-30,260489,6;12-01,182974,5;12-02,240,2;12-03,88043,6;12-04,297647,4;12-05,217981,4;12-06,128911,1;12-07,72001,3;12-08,111246,3;12-09,205053,4;12-10,211647,5;12-11,503791,7;12-12,113195,4;12-13,114764,4;12-14,241815,8;12-15,173054,7;12-16,408131,3;12-17,967783,4;12-18,325776,3;12-19,2013320,3;12-20,281004,3".split(";").map(s=>{const[d,v,t]=s.split(",");return[d,+v,+t]});
 const SW=[["2026-10-19",59,0],["2026-10-26",56,44],["2026-11-02",29,50],["2026-11-09",5,65],["2026-11-16",2,42],["2026-11-23",1,36],["2026-11-30",6,31],["2026-12-07",5,26],["2026-12-14",1,27]];
 const COH=[["2026-10-19",59,44,27,25,16,17,14,9,9],["2026-10-26",56,23,22,12,10,5,7,5,null],["2026-11-02",29,18,10,7,9,6,5,null,null],["2026-11-09",5,4,1,2,1,0,null,null,null],["2026-11-16",2,1,0,0,0,null,null,null,null],["2026-11-23",1,1,1,1,null,null,null,null,null],["2026-11-30",6,2,3,null,null,null,null,null,null],["2026-12-07",5,4,null,null,null,null,null,null,null],["2026-12-14",1,null,null,null,null,null,null,null,null]];
-const FEE=[["Top fee-paying wallet",0.5853,0],["Next 9 wallets",0.7936-0.5853,0],["Other 154 wallets",1-0.7936,1]];
-const FREQ=[["1 trade",15],["2 to 5",46],["6 to 20",49],["21 to 100",35],["Over 100",19]];
-const OTHER=[["No Robinhood Chain activity in 14 days",95.2],["Still hold $25+ of ONAGI",37.6],["Were power users (20+ Onagi trades)",23.2],["Funded Lighter directly",18.4],["Bridged out via Relay after last trade",16.8]];
+const FEE=[["Top wallet",0.5853,0],["Next 9 wallets",0.7936-0.5853,0],["Other 154 wallets",1-0.7936,1]];
+const FREQ=[["1 trade",15],["2 to 5",46],["6 to 20",49],["21 to 100",35],["100+",19]];
+const QUIET=[["Left Robinhood Chain",95.2],["Still hold ONAGI ($25+)",37.6],["Were power users (20+ trades)",23.2],["Funded Lighter",18.4],["Bridged out after last trade",16.8]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const wkLab=s=>{const[y,m,d]=s.split("-").map(Number);return d+" "+MON[m-1]};
 const dayLab=s=>{const[m,d]=s.split("-").map(Number);return d+" "+MON[m-1]};
@@ -314,58 +296,80 @@ const txt=(p,a,s)=>{const t=el("text",a,p);t.textContent=s;return t};
 function tip(box,html,x,y){const t=box.querySelector(".tip");t.innerHTML=html;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+"px";t.style.top=Math.max(0,y-t.offsetHeight-10)+"px";t.style.opacity=1}
 const hide=box=>{box.querySelector(".tip").style.opacity=0};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const grid=(g,L,R,W,y,ticks,f)=>{for(const t of ticks){el("line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)"},g);txt(g,{x:L-8,y:y(t)+4,"text-anchor":"end",class:"ax"},f(t))}};
+const gridL=(g,L,R,W,y,ticks,f)=>{for(const t of ticks){el("line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)"},g);txt(g,{x:L-8,y:y(t)+4,"text-anchor":"end",class:"ax"},f(t))}};
+const svgOf=(id,hFn)=>{const box=document.getElementById(id),svg=box.querySelector("svg");svg.innerHTML="";const W=box.clientWidth,H=hFn(W);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);return{box,svg,W,H}};
+
 function weekly(){
- const box=document.getElementById("c-weekly"),svg=box.querySelector("svg");svg.innerHTML="";
- const W=box.clientWidth,H=Math.max(250,Math.min(330,W*.4)),L=46,R=6,T=24,B=56,iw=W-L-R,ih=H-T-B;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
- const max=4.6e6,y=v=>T+ih-ih*v/max,bw=iw/PW.length,g=el("g",{},svg);
- grid(g,L,R,W,y,[0,1e6,2e6,3e6,4e6],t=>t?"$"+t/1e6+"M":"$0");
- PW.forEach((r,i)=>{const x=L+i*bw,w=Math.max(6,bw*.6),cx=x+bw/2;
-  el("rect",{x:cx-w/2,y:y(r[2]),width:w,height:y(0)-y(r[2]),rx:3,fill:"var(--lime)"},g);
-  if(bw>44||i===PW.length-1)txt(g,{x:cx,y:y(r[2])-6,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"var(--ink)"},money(r[2]));
+ const{box,svg,W,H}=svgOf("c-weekly",W=>Math.max(240,Math.min(320,W*.3)));if(!W)return;
+ const L=46,R=6,T=24,B=56,iw=W-L-R,ih=H-T-B,max=4.6e6,y=v=>T+ih-ih*v/max,bw=iw/PW.length,g=el("g",{},svg);
+ gridL(g,L,R,W,y,[0,2e6,4e6],t=>t?"$"+t/1e6+"M":"$0");
+ PW.forEach((r,i)=>{const x=L+i*bw,w=Math.max(6,Math.min(64,bw*.56)),cx=x+bw/2;
+  el("rect",{x:cx-w/2,y:y(r[2]),width:w,height:y(0)-y(r[2]),rx:4,fill:"var(--lime)"},g);
+  if(bw>44||i===PW.length-1)txt(g,{x:cx,y:y(r[2])-7,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"var(--ink)"},money(r[2]));
   txt(g,{x:cx,y:H-B+18,"text-anchor":"middle",class:"ax"},bw>52?wkLab(r[0]):wkLab(r[0]).split(" ")[0]);
   el("circle",{cx,cy:H-14,r:12,fill:"var(--panel2)",stroke:"var(--line)"},g);
   txt(g,{x:cx,y:H-9.5,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"var(--ink)"},r[1]);
   const hit=el("rect",{x,y:T,width:bw,height:H-T,fill:"transparent"},g);
-  hit.addEventListener("pointermove",()=>tip(box,`<b>Week of ${esc(wkLab(r[0]))}</b><br>${money(r[2])} volume<br>${r[1]} traders · ${money(r[2]/r[1])} each`,cx,y(r[2])));
+  hit.addEventListener("pointermove",()=>tip(box,`<b>Week of ${esc(wkLab(r[0]))}</b><br>${money(r[2])} · ${r[1]} traders<br>${money(r[2]/r[1])} per trader`,cx,y(r[2])));
   hit.addEventListener("pointerleave",()=>hide(box))});
 }
 function daily(){
- const box=document.getElementById("c-daily"),svg=box.querySelector("svg");svg.innerHTML="";
- const W=box.clientWidth,H=Math.max(220,Math.min(300,W*.26)),L=46,R=6,T=30,B=24,iw=W-L-R,ih=H-T-B;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
- const max=2.2e6,y=v=>T+ih-ih*v/max,bw=iw/PD.length,g=el("g",{},svg);
+ const{box,svg,W,H}=svgOf("c-daily",W=>Math.max(200,Math.min(260,W*.22)));if(!W)return;
+ const L=46,R=6,T=30,B=24,iw=W-L-R,ih=H-T-B,max=2.2e6,y=v=>T+ih-ih*v/max,bw=iw/PD.length,g=el("g",{},svg);
  const top=[...PD].sort((a,b)=>b[1]-a[1]).slice(0,5).map(r=>r[0]);
- grid(g,L,R,W,y,[0,1e6,2e6],t=>t?"$"+t/1e6+"M":"$0");
+ gridL(g,L,R,W,y,[0,1e6,2e6],t=>t?"$"+t/1e6+"M":"$0");
  PD.forEach((r,i)=>{const x=L+i*bw,on=top.includes(r[0]),last=i===PD.length-1;
-  el("rect",{x:x+bw*.12,y:y(r[1]),width:Math.max(1.5,bw*.76),height:Math.max(.5,y(0)-y(r[1])),rx:1.5,fill:on?"var(--lime)":"var(--grey)"},g);
+  el("rect",{x:x+bw*.14,y:y(r[1]),width:Math.max(1.5,bw*.72),height:Math.max(.5,y(0)-y(r[1])),rx:1.5,fill:on?"var(--lime)":"var(--grey)"},g);
   if(on)txt(g,{x:x+bw/2,y:y(r[1])-7,"text-anchor":r[0]==="12-19"?"end":"middle","font-size":11,"font-weight":700,fill:"var(--ink)"},r[2]+(r[0]==="12-19"?" traders":""));
   if(i===0||last||r[0]==="11-15")txt(g,{x:x+bw/2,y:H-6,"text-anchor":last?"end":i===0?"start":"middle",class:"ax"},dayLab(r[0]));
   const hit=el("rect",{x,y:T,width:bw,height:ih,fill:"transparent"},g);
-  hit.addEventListener("pointermove",()=>tip(box,`<b>${esc(dayLab(r[0]))}</b><br>${money(r[1])} volume<br>${r[2]} trader${r[2]===1?"":"s"}`,x+bw/2,y(r[1])));
+  hit.addEventListener("pointermove",()=>tip(box,`<b>${esc(dayLab(r[0]))}</b><br>${money(r[1])} · ${r[2]} trader${r[2]===1?"":"s"}`,x+bw/2,y(r[1])));
   hit.addEventListener("pointerleave",()=>hide(box))});
 }
 function spot(){
- const box=document.getElementById("c-spot"),svg=box.querySelector("svg");svg.innerHTML="";
- const W=box.clientWidth,H=Math.max(230,Math.min(300,W*.42)),L=32,R=6,T=20,B=24,iw=W-L-R,ih=H-T-B;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
- const max=110,y=v=>T+ih-ih*v/max,bw=iw/SW.length,g=el("g",{},svg);
- grid(g,L,R,W,y,[0,50,100],t=>t);
- SW.forEach((r,i)=>{const x=L+i*bw,w=Math.max(6,bw*.6),cx=x+bw/2,tot=r[1]+r[2];
-  el("rect",{x:cx-w/2,y:y(r[2]),width:w,height:y(0)-y(r[2]),fill:"var(--grey)"},g);
-  el("rect",{x:cx-w/2,y:y(tot),width:w,height:y(r[2])-y(tot),fill:"var(--lime)"},g);
+ const{box,svg,W,H}=svgOf("c-spot",W=>Math.max(220,Math.min(280,W*.45)));if(!W)return;
+ const L=32,R=6,T=20,B=24,iw=W-L-R,ih=H-T-B,max=110,y=v=>T+ih-ih*v/max,bw=iw/SW.length,g=el("g",{},svg);
+ gridL(g,L,R,W,y,[0,50,100],t=>t);
+ SW.forEach((r,i)=>{const x=L+i*bw,w=Math.max(6,Math.min(44,bw*.6)),cx=x+bw/2,tot=r[1]+r[2];
+  el("rect",{x:cx-w/2,y:y(r[2]),width:w,height:y(0)-y(r[2]),rx:2,fill:"var(--grey)"},g);
+  el("rect",{x:cx-w/2,y:y(tot),width:w,height:y(r[2])-y(tot),rx:2,fill:"var(--lime)"},g);
   txt(g,{x:cx,y:y(tot)-5,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"var(--ink)"},tot);
   if(i%2===0||bw>48)txt(g,{x:cx,y:H-5,"text-anchor":"middle",class:"ax"},bw>48?wkLab(r[0]):wkLab(r[0]).split(" ")[0]);
   const hit=el("rect",{x,y:T,width:bw,height:ih,fill:"transparent"},g);
-  hit.addEventListener("pointermove",()=>tip(box,`<b>Week of ${esc(wkLab(r[0]))}</b><br>${r[1]} new · ${r[2]} came back`,cx,y(tot)));
+  hit.addEventListener("pointermove",()=>tip(box,`<b>Week of ${esc(wkLab(r[0]))}</b><br>${r[1]} new · ${r[2]} returning`,cx,y(tot)));
   hit.addEventListener("pointerleave",()=>hide(box))});
 }
+/* sparklines on the section cards */
+function spark(id,vals,kind){
+ const box=document.getElementById(id);box.innerHTML="";const W=box.clientWidth,H=38;if(!W)return;
+ const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,"aria-hidden":"true"},box);
+ if(kind==="split"){const [a,b]=vals,t=a+b,w1=W*a/t;
+  el("rect",{x:0,y:14,width:w1-2,height:10,rx:5,fill:"var(--lime)"},svg);el("rect",{x:w1+2,y:14,width:W-w1-2,height:10,rx:5,fill:"var(--grey)"},svg);
+  txt(svg,{x:0,y:38,class:"ax"},a+" active");txt(svg,{x:W,y:38,"text-anchor":"end",class:"ax"},b+" quiet");return}
+ const max=Math.max(...vals),bw=W/vals.length;
+ vals.forEach((v,i)=>el("rect",{x:i*bw+bw*.18,y:H-Math.max(2,H*v/max),width:bw*.64,height:Math.max(2,H*v/max),rx:2,fill:i===vals.length-1?"var(--lime)":"var(--grey)"},svg));
+}
 document.querySelector("#t-coh tbody").innerHTML=COH.map(r=>{const small=r[1]<10;return`<tr><td>${esc(wkLab(r[0]))}</td><td class="n">${r[1]}</td>`+r.slice(2).map(v=>{if(v===null)return"<td></td>";const p=v/r[1],a=small?0:Math.min(1,p*1.25);return`<td style="background:${small?"transparent":`color-mix(in srgb,var(--lime) ${Math.round(a*100)}%,var(--panel))`};${small?"color:var(--faint)":a>.55?"color:#11130c;font-weight:600":""}">${Math.round(p*100)}%</td>`}).join("")+"</tr>"}).join("");
-const rows=(id,arr,fmt,max)=>{const e=document.getElementById(id);if(e)e.innerHTML=arr.map(r=>`<div class="row${r[2]?" soft":""}"><div class="lab"><span>${esc(r[0])}</span><b>${fmt(r[1])}</b></div><div class="bar"><i style="width:${(r[1]/max*100).toFixed(1)}%"></i></div></div>`).join("")};
+const rows=(id,arr,fmt,max)=>{document.getElementById(id).innerHTML=arr.map(r=>`<div class="row${r[2]?" soft":""}"><div class="lab"><span>${esc(r[0])}</span><b>${fmt(r[1])}</b></div><div class="bar"><i style="width:${(r[1]/max*100).toFixed(1)}%"></i></div></div>`).join("")};
 rows("r-fee",FEE,v=>(v*100).toFixed(1)+"%",1);
-rows("r-freq",FREQ,v=>v+" wallets",49);
-rows("r-quiet",OTHER,v=>v+"%",100);
-document.querySelectorAll(".q").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".w");const o=w.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide query":"View query"}));
-const draw=()=>{weekly();daily();spot()};
-const ro=new ResizeObserver(()=>requestAnimationFrame(draw));for(const id of["c-weekly","c-daily","c-spot"])ro.observe(document.getElementById(id));
+rows("r-freq",FREQ,v=>v,49);
+rows("r-quiet",QUIET,v=>Math.round(v*1.25)+" · "+Math.round(v)+"%",100);
+document.querySelectorAll(".qb").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".box");const o=w.classList.toggle("open");b.setAttribute("aria-expanded",o)}));
+
+/* sections: click to open, hover-intent on desktop */
+const cards=[...document.querySelectorAll(".card")];
+function openSec(card,scroll){
+ cards.forEach(c=>{const on=c===card&&c.getAttribute("aria-expanded")!=="true";c.setAttribute("aria-expanded",on);document.getElementById(c.getAttribute("aria-controls")).classList.toggle("open",on)});
+ requestAnimationFrame(draw);
+ if(scroll&&card.getAttribute("aria-expanded")==="true"){const p=document.getElementById(card.getAttribute("aria-controls"));setTimeout(()=>{const r=p.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<60)p.scrollIntoView({behavior:"smooth",block:"start"})},260)}
+}
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+cards.forEach(c=>{
+ c.addEventListener("click",()=>{if(Date.now()-(c._h||0)<1200)return;openSec(c,true)});
+ if(fine){let t;c.addEventListener("pointerenter",()=>{t=setTimeout(()=>{if(c.getAttribute("aria-expanded")!=="true"){c._h=Date.now();openSec(c,false)}},650)});c.addEventListener("pointerleave",()=>clearTimeout(t))}
+});
+const draw=()=>{weekly();daily();spot();spark("s1",PW.map(r=>r[2]));spark("s2",SW.map(r=>r[1]+r[2]));spark("s3",[39,125],"split")};
+const ro=new ResizeObserver(()=>requestAnimationFrame(draw));for(const id of["c-weekly","c-daily","c-spot","s1"])ro.observe(document.getElementById(id));
 }
 </script>
 </body>
